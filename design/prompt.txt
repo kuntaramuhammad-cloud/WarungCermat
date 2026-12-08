@@ -1,0 +1,78 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. Dashboard Beranda - WarungCermat — Initial Screen
+2. Rencana Belanja & Estimasi Biaya
+3. Manajemen Stok Bahan - WarungCermat
+4. Manajemen Pesanan & Status
+5. Profil UMKM & Laporan Efisiensi
+6. Bukti Serah Terima & QR Verifikasi Pesanan
+7. Marketplace Bahan Berlebih
+8. WarungCermat - Interactive Prototype (Full Flow)
+9. WarungCermat - Interactive Prototype (Fixed Forms & Data)
+10. WarungCermat - Interactive Prototype (Full Button Audit)
+11. WarungCermat - Interactive Prototype (Polished & Audited)
+12. WarungCermat - Interactive Prototype (Final Presentation Ready)
+13. Manajemen Stok Bahan - Lengkap (25 Bahan Pangan)
+
+### Navigation Flow
+- Manajemen Stok Bahan - WarungCermat:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Dashboard Beranda - WarungCermat (push_back transition)
+  - Element (xpath: `//button[contains(., 'Restok')]`) → Rencana Belanja & Estimasi Biaya (push transition)
+  - Element (xpath: `//button[contains(., 'Beli Cepat')]`) → Rencana Belanja & Estimasi Biaya (push transition)
+  - Element (xpath: `//button[contains(., 'Jadikan Penawaran')]`) → Marketplace Bahan Berlebih (push transition)
+  - Element (xpath: `//nav//a[contains(., 'Home')]`) → Dashboard Beranda - WarungCermat (none transition)
+  - Element (xpath: `//nav//a[.//span[contains(text(), 'shopping_basket')]]`) → Rencana Belanja & Estimasi Biaya (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Orders')]`) → Manajemen Pesanan & Status (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Profile')]`) → Profil UMKM & Laporan Efisiensi (none transition)
+- Rencana Belanja & Estimasi Biaya:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Manajemen Stok Bahan - WarungCermat (push_back transition)
+  - Element (xpath: `//button[contains(., 'Selesaikan & Masukkan ke Stok')]`) → Manajemen Stok Bahan - WarungCermat (push transition)
+  - Element (xpath: `//nav//a[contains(., 'Beranda')]`) → Dashboard Beranda - WarungCermat (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Stok')]`) → Manajemen Stok Bahan - WarungCermat (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Menu')]`) → Manajemen Pesanan & Status (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Profil')]`) → Profil UMKM & Laporan Efisiensi (none transition)
+- Dashboard Beranda - WarungCermat:
+  - Element (xpath: `//button[contains(., 'Cek Rekomendasi')]`) → Marketplace Bahan Berlebih (push transition)
+  - Element (xpath: `//button[contains(., 'Lihat Semua')]`) → Manajemen Stok Bahan - WarungCermat (push transition)
+  - Element (xpath: `//button[contains(., 'Detail')]`) → Profil UMKM & Laporan Efisiensi (push transition)
+  - Element (xpath: `//button[contains(., 'Kelola')]`) → Manajemen Stok Bahan - WarungCermat (push transition)
+  - Element (xpath: `//a[@data-path='stok-bahan']`) → Manajemen Stok Bahan - WarungCermat (none transition)
+  - Element (xpath: `//a[@data-path='pasar-berlebih']`) → Marketplace Bahan Berlebih (none transition)
+  - Element (xpath: `//a[@data-path='rencana-belanja']`) → Manajemen Pesanan & Status (none transition)
+  - Element (xpath: `//a[@data-path='laporan-dan-profil']`) → Profil UMKM & Laporan Efisiensi (none transition)
+- Manajemen Stok Bahan - Lengkap (25 Bahan Pangan):
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Dashboard Beranda - WarungCermat (push_back transition)
+  - Element (xpath: `//nav//a[contains(., 'Home')]`) → Dashboard Beranda - WarungCermat (none transition)
+  - Element (xpath: `//nav//a[.//span[contains(text(), 'shopping_basket')]]`) → Rencana Belanja & Estimasi Biaya (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Orders')]`) → Manajemen Pesanan & Status (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Profile')]`) → Profil UMKM & Laporan Efisiensi (none transition)
+- Bukti Serah Terima & QR Verifikasi Pesanan:
+  - Element (xpath: `//button[@aria-label='Kembali ke Manajemen Pesanan']`) → Manajemen Pesanan & Status (push_back transition)
+  - Element (xpath: `//nav//a[@aria-label='Beranda']`) → Dashboard Beranda - WarungCermat (none transition)
+  - Element (xpath: `//nav//a[@aria-label='Stok']`) → Manajemen Stok Bahan - WarungCermat (none transition)
+  - Element (xpath: `//button[@aria-label='Belanja & Keranjang']`) → Rencana Belanja & Estimasi Biaya (none transition)
+  - Element (xpath: `//nav//a[@aria-label='Pesanan Aktif']`) → Manajemen Pesanan & Status (none transition)
+  - Element (xpath: `//nav//a[@aria-label='Profil']`) → Profil UMKM & Laporan Efisiensi (none transition)
+- Profil UMKM & Laporan Efisiensi:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Dashboard Beranda - WarungCermat (push_back transition)
+  - Element (xpath: `//nav//a[contains(., 'Beranda')]`) → Dashboard Beranda - WarungCermat (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Stok')]`) → Manajemen Stok Bahan - WarungCermat (none transition)
+  - Element (xpath: `//button[@aria-label='Belanja Stok Cerdas']`) → Rencana Belanja & Estimasi Biaya (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Pesanan')]`) → Manajemen Pesanan & Status (none transition)
+- Marketplace Bahan Berlebih:
+  - Element (xpath: `//button[contains(., 'Ajukan Ambil')]`) → Manajemen Pesanan & Status (push transition)
+  - Element (xpath: `//nav//a[contains(., 'Beranda')]`) → Dashboard Beranda - WarungCermat (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Stok')]`) → Manajemen Stok Bahan - WarungCermat (none transition)
+  - Element (xpath: `//button[@aria-label='Keranjang Belanja']`) → Rencana Belanja & Estimasi Biaya (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Profil')]`) → Profil UMKM & Laporan Efisiensi (none transition)
+- Manajemen Pesanan & Status:
+  - Element (xpath: `//button[contains(., 'Konfirmasi Serah Terima / Selesai')]`) → Bukti Serah Terima & QR Verifikasi Pesanan (push transition)
+  - Element (xpath: `//nav//a[@aria-label='Beranda']`) → Dashboard Beranda - WarungCermat (none transition)
+  - Element (xpath: `//nav//a[@aria-label='Stok']`) → Manajemen Stok Bahan - WarungCermat (none transition)
+  - Element (xpath: `//button[@aria-label='Belanja & Keranjang']`) → Rencana Belanja & Estimasi Biaya (none transition)
+  - Element (xpath: `//nav//a[@aria-label='Profil']`) → Profil UMKM & Laporan Efisiensi (none transition)
+
+Make sure the screen are connected as defined in the navigation flow.

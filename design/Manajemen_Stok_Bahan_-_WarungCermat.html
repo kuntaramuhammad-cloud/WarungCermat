@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "mint-bg": "#E8F7F0",
+            "peach-bg": "#FDF2E9",
+            "accent-teal": "#10B981",
+            "accent-teal-dark": "#059669",
+            "accent-teal-light": "#E6F8F0",
+            "surface-glass": "rgba(255, 255, 255, 0.88)",
+            "primary": "#059669",
+            "primary-dark": "#047857",
+            "on-surface": "#1F2937",
+            "on-surface-sub": "#6B7280"
+          },
+          borderRadius: {
+            '2xl': '1.25rem',
+            '3xl': '1.75rem',
+            '4xl': '2.25rem'
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(16, 185, 129, 0.08), 0 2px 12px 0 rgba(0, 0, 0, 0.04)',
+            'nav-glass': '0 12px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(16, 185, 129, 0.06)',
+            'pill': '0 4px 14px rgba(16, 185, 129, 0.28)'
+          }
+        }
+      }
+    }
+  </script><style>
+    body {
+      min-height: max(884px, 100dvh);
+      background: linear-gradient(165deg, #e4f6ef 0%, #edf9f3 40%, #fef5ee 75%, #fdece2 100%);
+      background-attachment: fixed;
+    }
+  </style></head><body class="text-on-surface antialiased flex flex-col min-h-screen relative overflow-x-hidden"><!-- Ambient Soft Decorative Blur Glows like Reference --><div class="fixed top-0 -left-16 w-72 h-72 rounded-full bg-emerald-200/35 filter blur-3xl pointer-events-none"></div><div class="fixed top-1/3 -right-20 w-80 h-80 rounded-full bg-orange-100/40 filter blur-3xl pointer-events-none"></div><div class="fixed bottom-24 left-10 w-72 h-72 rounded-full bg-teal-100/30 filter blur-3xl pointer-events-none"></div><!-- Header Top Bar --><header class="sticky top-0 w-full z-40 pt-safe bg-white/40 backdrop-blur-xl border-b border-white/50"><div class="px-5 pt-3 pb-3 flex items-center justify-between"><div class="flex items-center gap-3"><button aria-label="Kembali" class="w-10 h-10 rounded-full bg-white/90 shadow-sm border border-white/80 flex items-center justify-center text-gray-700 active:scale-95 transition-transform"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button><div><h1 class="text-[19px] font-bold text-gray-800 tracking-tight leading-tight">Stok Bahan Warung</h1><p class="text-[11px] font-medium text-emerald-700 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            28 Bahan Terpantau • Warung Cermat
+          </p></div></div><div class="flex items-center gap-2"><button aria-label="Notifikasi" class="relative w-10 h-10 rounded-full bg-white/90 shadow-sm border border-white/80 flex items-center justify-center text-gray-700 active:scale-95 transition-transform"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white"></span></button><button aria-label="Tambah Bahan" class="w-10 h-10 rounded-full bg-emerald-600 text-white shadow-pill flex items-center justify-center hover:bg-emerald-700 active:scale-95 transition-all" id="openAddModalBtn"><span class="material-symbols-outlined text-[20px]">add</span></button></div></div></header><main class="flex flex-col relative w-full px-5 pt-3 pb-32 space-y-4"><!-- Search & Filter Capsule Bar (Ref: Top Search in Ref Screen 2) --><div class="relative flex items-center gap-2.5"><div class="relative flex-1"><div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400"><span class="material-symbols-outlined text-[20px]">search</span></div><input class="w-full pl-10 pr-4 py-3 rounded-full bg-white/90 backdrop-blur-md text-[13px] text-gray-800 placeholder:text-gray-400 border border-white/90 shadow-[0_4px_16px_rgba(0,0,0,0.03)] focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all" id="stockSearchInput" placeholder="Cari bahan (cabai, beras, tomat...)" type="text"/></div><button aria-label="Filter" class="w-11 h-11 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-[0_6px_16px_rgba(16,185,129,0.35)] hover:bg-emerald-600 active:scale-95 transition-transform shrink-0"><span class="material-symbols-outlined text-[19px]">tune</span></button></div><!-- Category Chips / Horizontal Pill Filter (Reference Style) --><div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 -mx-5 px-5"><button class="chip-filter active px-4 py-2 rounded-full bg-emerald-600 text-white font-semibold text-[12px] shadow-[0_4px_14px_rgba(5,150,105,0.35)] whitespace-nowrap transition-all flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]">apps</span>
+        Semua Bahan (28)
+      </button><button class="chip-filter px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/80 text-gray-600 font-medium text-[12px] shadow-sm hover:bg-white whitespace-nowrap transition-all">
+        Sayuran
+      </button><button class="chip-filter px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/80 text-gray-600 font-medium text-[12px] shadow-sm hover:bg-white whitespace-nowrap transition-all">
+        Bahan Pokok
+      </button><button class="chip-filter px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/80 text-gray-600 font-medium text-[12px] shadow-sm hover:bg-white whitespace-nowrap transition-all">
+        Bumbu Dapur
+      </button><button class="chip-filter px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/80 text-amber-700 font-medium text-[12px] shadow-sm hover:bg-white whitespace-nowrap transition-all flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+        Hampir Habis (3)
+      </button><button class="chip-filter px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/80 text-rose-700 font-medium text-[12px] shadow-sm hover:bg-white whitespace-nowrap transition-all flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+        Kritis (2)
+      </button></div><!-- Mini Quick Insights Banner --><div class="p-3.5 rounded-3xl bg-gradient-to-r from-emerald-600/90 to-teal-600/90 text-white shadow-[0_10px_25px_-5px_rgba(5,150,105,0.35)] flex items-center justify-between relative overflow-hidden"><div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-white/10 pointer-events-none"></div><div class="flex items-center gap-3 relative z-10"><div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white"><span class="material-symbols-outlined text-[22px]">inventory_2</span></div><div><span class="text-[11px] font-medium text-emerald-100 uppercase tracking-wider block">Kesehatan Gudang</span><span class="text-[15px] font-bold text-white leading-tight">92% Siap Masak &amp; Layak</span></div></div><div class="flex items-center gap-1 bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-full text-white text-[11px] font-bold relative z-10"><span class="material-symbols-outlined text-[13px] text-amber-300">bolt</span><span>2 Perlu Aksi</span></div></div><!-- Stock Catalog List (Reference: My Cart & Categories style in IMAGE_17) --><div class="flex flex-col space-y-3" id="stockListContainer"><!-- Card 1: Beras Premium Ramos --><div class="stock-item p-3.5 rounded-3xl bg-white/90 backdrop-blur-md border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col gap-2.5 transition-all active:scale-[0.99]"><div class="flex items-center gap-3.5"><div class="relative w-18 h-18 sm:w-20 sm:h-20 w-[72px] h-[72px] rounded-2xl bg-[#EBF7F2] p-1.5 overflow-hidden shrink-0 flex items-center justify-center"><img alt="Beras Premium Ramos" class="w-full h-full object-contain rounded-xl drop-shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_h-_xFQgmbs2A5t6NtAzqPkDWKMqElEcKKSqihx1Rd4rj9xB8xbxUbbXVIjYXhQ3kRymVw6lvGtnN4WwwWNJ-XwrlsrzH0EdrYugBoNqTQQ94pcw4qR7xe32lDAFrn1IMgnnFgtwH-tBtxkyUT8p17QgnwpjqCGjlAxr3vLw2ZdMQE1yMVaQP2LlWudu7RmhV4XkFS4vDzv3j-xABEK7-9sa1Hmir_hMnF9-VzFNw"/></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Bahan Pokok</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold flex items-center gap-0.5 border border-emerald-200/50"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Aman
+              </span></div><h2 class="text-[15px] font-bold text-gray-800 truncate">Beras Premium Ramos</h2><div class="flex items-baseline gap-1 mt-0.5"><span class="text-[17px] font-extrabold text-emerald-700 stock-val">25</span><span class="text-[12px] font-medium text-gray-500">kg tersedia</span><span class="text-[11px] text-gray-400 ml-1">• 6 bln lagi</span></div></div></div><!-- Footer Stepper and Action --><div class="flex items-center justify-between pt-1 border-t border-gray-100/80 mt-0.5"><button class="text-[11px] font-semibold text-gray-600 hover:text-emerald-700 flex items-center gap-1 py-1 px-2.5 rounded-full bg-gray-100/70 hover:bg-gray-100 transition-colors"><span class="material-symbols-outlined text-[14px]">history</span>
+            Catat Keluar
+          </button><!-- Clean Minimalist Stepper (Ref Cart style in IMAGE_17) --><div class="flex items-center bg-gray-50 border border-gray-200/60 rounded-full px-1 py-0.5 shadow-xs"><button aria-label="Kurangi" class="w-7 h-7 rounded-full bg-white hover:bg-emerald-50 text-gray-700 hover:text-emerald-700 flex items-center justify-center font-bold text-[14px] shadow-xs active:scale-90 transition-all btn-decrease">
+              -
+            </button><span class="px-3 text-[13px] font-bold text-gray-800 select-none counter-label">25</span><button aria-label="Tambah" class="w-7 h-7 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center font-bold text-[14px] shadow-xs active:scale-90 transition-all btn-increase">
+              +
+            </button></div></div></div><!-- Card 2: Tomat Merah Segar (Hampir Habis) --><div class="stock-item p-3.5 rounded-3xl bg-white/90 backdrop-blur-md border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col gap-2.5 transition-all active:scale-[0.99]"><div class="flex items-center gap-3.5"><div class="relative w-[72px] h-[72px] rounded-2xl bg-[#FFF5EC] p-1.5 overflow-hidden shrink-0 flex items-center justify-center"><img alt="Tomat Merah Segar" class="w-full h-full object-contain rounded-xl drop-shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX20fQ0gsYiSwm8gvHlhusx4bbwMUeu8Ye8RPHZn20ATEV80MErfMKWfmgPz0ce4ogMflDsLqQG1Sea0WzXobInedSCm-xWe_lF_xJ9AA7xxfTU5DQp4pb3Ynbq1xtCYVNsv7P_AQz3mR_GMDCDzDi9JISAowRXh_2pBDdiO5smmEpAe8V2ZrjOLy7skTplJhPrt6FwY5kJ4VKy2k5OPyBwOF0y06tdP07xDkMpFIf"/></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Sayuran</span><span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold flex items-center gap-0.5 border border-amber-200/50"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                Hampir Habis
+              </span></div><h2 class="text-[15px] font-bold text-gray-800 truncate">Tomat Merah Segar</h2><div class="flex items-baseline gap-1 mt-0.5"><span class="text-[17px] font-extrabold text-amber-600 stock-val">1.5</span><span class="text-[12px] font-medium text-gray-500">kg (Mulai Matang)</span><span class="text-[10px] text-gray-400 ml-1">Min: 3.0 kg</span></div></div></div><div class="flex items-center justify-between pt-1 border-t border-gray-100/80 mt-0.5 gap-2"><button class="flex-1 py-1.5 px-3 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-[11px] flex items-center justify-center gap-1.5 transition-all"><span class="material-symbols-outlined text-[15px] text-emerald-600">storefront</span><span>Jadikan Penawaran</span></button><button class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] flex items-center gap-1 shadow-[0_4px_12px_rgba(5,150,105,0.3)] active:scale-95 transition-all"><span class="material-symbols-outlined text-[14px]">shopping_cart</span><span>Restok</span></button></div></div><!-- Card 3: Cabai Merah Keriting (Kritis) --><div class="stock-item p-3.5 rounded-3xl bg-white/90 backdrop-blur-md border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col gap-2.5 transition-all active:scale-[0.99]"><div class="flex items-center gap-3.5"><div class="relative w-[72px] h-[72px] rounded-2xl bg-[#FFF0F0] p-1.5 overflow-hidden shrink-0 flex items-center justify-center"><img alt="Cabai Merah Keriting" class="w-full h-full object-contain rounded-xl drop-shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy6IYV4LySOLnyQYPRmFWkRRLIobEyv7t0ka3i1p9E2m_HluqtentKNxoTl8rtZ1b-xvbohhXJyLVp6mwWOCNewWKnvZ2JdZNWS3TcpyUcEi5M3UeIFl-9M9wkSD9sDMPrvr4N6kbHQ-5fKdSznoip5Qzocx1wEyPIte2ZXVAHINTirDBVmoPoqTzGDDwRkPIBh9tZC05K0oq2Qo0qmM9QK1K3b6JtuNlKI6Y-jo1F"/></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Bumbu Dapur</span><span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold flex items-center gap-0.5 border border-rose-200/50"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+                Kritis
+              </span></div><h2 class="text-[15px] font-bold text-gray-800 truncate">Cabai Merah Keriting</h2><div class="flex items-baseline gap-1 mt-0.5"><span class="text-[17px] font-extrabold text-rose-600 stock-val">0.4</span><span class="text-[12px] font-medium text-gray-500">kg tersisa</span><span class="text-[10px] text-gray-400 ml-1">Habis dlm 5 jam</span></div></div></div><div class="flex items-center justify-between pt-1 border-t border-gray-100/80 mt-0.5 gap-2"><span class="text-[11px] text-gray-500">Min. stok: 1.5 kg</span><button class="px-4 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] flex items-center gap-1 shadow-[0_4px_12px_rgba(5,150,105,0.3)] active:scale-95 transition-all"><span class="material-symbols-outlined text-[15px]">flash_on</span><span>Beli Cepat</span></button></div></div><!-- Card 4: Ampas Tahu Segar (Zero Waste / Siap Salur) --><div class="stock-item p-3.5 rounded-3xl bg-white/90 backdrop-blur-md border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col gap-2.5 transition-all active:scale-[0.99]"><div class="flex items-center gap-3.5"><div class="relative w-[72px] h-[72px] rounded-2xl bg-[#E8F8F2] p-1.5 overflow-hidden shrink-0 flex items-center justify-center"><img alt="Ampas Tahu Segar" class="w-full h-full object-contain rounded-xl drop-shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmppN1IRUL3MiXufQLnuv4nf6BIgPe06BH5EwrNb60C-JEKLov7LJOVSFJihOQ6nwAMXCRYwqvwNzVOW5f4BUKoAcqTj4WnF3gq6Nzypr1NSRpS-24WK8xk0osHYGR5JXAJ33ycRgs97LXRYdTz6HqJgle32txz1J30rgvFm3O5WHsAMMDzRPFPi5YZw9asYRfb1fHajjY2tQzYFTHfY7EfsWHv-odQtdBdFJpSIks"/></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider">Bahan Berlebih</span><span class="px-2 py-0.5 rounded-full bg-emerald-100/70 text-emerald-800 text-[10px] font-bold flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px] text-emerald-600">recycling</span>
+                Siap Salur
+              </span></div><h2 class="text-[15px] font-bold text-gray-800 truncate">Ampas Tahu Segar</h2><div class="flex items-baseline gap-1 mt-0.5"><span class="text-[17px] font-extrabold text-emerald-700 stock-val">8.0</span><span class="text-[12px] font-medium text-gray-500">kg (Pakan / Kompos)</span></div></div></div><div class="flex items-center justify-between pt-1 border-t border-gray-100/80 mt-0.5 gap-2"><span class="text-[11px] font-medium text-emerald-700 flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">eco</span> Cegah mubazir
+          </span><button class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] flex items-center gap-1.5 shadow-[0_4px_12px_rgba(5,150,105,0.3)] active:scale-95 transition-all"><span class="material-symbols-outlined text-[14px]">campaign</span><span>Jadikan Penawaran</span></button></div></div><!-- Card 5: Minyak Goreng Sawit --><div class="stock-item p-3.5 rounded-3xl bg-white/90 backdrop-blur-md border border-white/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col gap-2.5 transition-all active:scale-[0.99]"><div class="flex items-center gap-3.5"><div class="relative w-[72px] h-[72px] rounded-2xl bg-[#FFF8EB] p-1.5 overflow-hidden shrink-0 flex items-center justify-center"><img alt="Minyak Goreng Sawit" class="w-full h-full object-contain rounded-xl drop-shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz8-xeEzPPtDAZH8fZVDv_bzOMjUjwnKNz3YqgwtPtmPqYB-W8Pqo6AdNiMtU7C6Na76K50_wIonlsHMbOjQEQOPXZDvcRr-xpWTmxD4HgPVx__Ml9AJP5sEonXJnsjTafqc8LYHcKKmMle7lajWoa8byr-6noHf-NO3DZfxSep7jbAbitqe5oodVr7IN6tl_GF2VepYELF86XgVTDcfzLCOhpDJXOvAOZ33JDoQ8J"/></div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Minyak &amp; Lemak</span><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold flex items-center gap-0.5 border border-emerald-200/50"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Aman
+              </span></div><h2 class="text-[15px] font-bold text-gray-800 truncate">Minyak Goreng Sawit</h2><div class="flex items-baseline gap-1 mt-0.5"><span class="text-[17px] font-extrabold text-emerald-700 stock-val">4.0</span><span class="text-[12px] font-medium text-gray-500">Liter tersimpan</span><span class="text-[11px] text-gray-400 ml-1">• 10 bln lagi</span></div></div></div><div class="flex items-center justify-between pt-1 border-t border-gray-100/80 mt-0.5"><button class="text-[11px] font-semibold text-gray-600 hover:text-emerald-700 flex items-center gap-1 py-1 px-2.5 rounded-full bg-gray-100/70 hover:bg-gray-100 transition-colors"><span class="material-symbols-outlined text-[14px]">history</span>
+            Catat Keluar
+          </button><div class="flex items-center bg-gray-50 border border-gray-200/60 rounded-full px-1 py-0.5 shadow-xs"><button aria-label="Kurangi" class="w-7 h-7 rounded-full bg-white hover:bg-emerald-50 text-gray-700 hover:text-emerald-700 flex items-center justify-center font-bold text-[14px] shadow-xs active:scale-90 transition-all btn-decrease">
+              -
+            </button><span class="px-3 text-[13px] font-bold text-gray-800 select-none counter-label">4</span><button aria-label="Tambah" class="w-7 h-7 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center font-bold text-[14px] shadow-xs active:scale-90 transition-all btn-increase">
+              +
+            </button></div></div></div></div><!-- Modal Add Item (Glass style) --><div class="fixed inset-0 z-50 flex items-end justify-center bg-black/30 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300" id="addStockModal"><div class="w-full max-w-lg bg-white/95 backdrop-blur-2xl rounded-t-4xl p-6 shadow-2xl transform translate-y-full transition-transform duration-300 flex flex-col space-y-4 border-t border-white/60"><div class="w-12 h-1.5 rounded-full bg-gray-300 mx-auto"></div><div class="flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">add_box</span></div><h3 class="text-[17px] font-bold text-gray-800">Tambah Bahan Baru</h3></div><button class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200" id="closeAddModalBtn"><span class="material-symbols-outlined text-[18px]">close</span></button></div><div class="space-y-3.5"><div><label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1 block">Nama Bahan</label><input class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200/80 text-[13px] text-gray-800 focus:outline-none focus:border-emerald-500" placeholder="Contoh: Bawang Merah Brebes" type="text"/></div><div class="grid grid-cols-2 gap-3"><div><label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1 block">Jumlah Masuk</label><input class="w-full px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200/80 text-[13px] text-gray-800 focus:outline-none focus:border-emerald-500" placeholder="0" type="number"/></div><div><label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1 block">Satuan</label><select class="w-full px-3 py-3 rounded-2xl bg-gray-50 border border-gray-200/80 text-[13px] text-gray-800 focus:outline-none focus:border-emerald-500"><option>kg (Kilogram)</option><option>Liter</option><option>Gram</option><option>Ikat / Ikat</option></select></div></div></div><button class="w-full py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[14px] shadow-[0_8px_20px_rgba(5,150,105,0.35)] active:scale-98 transition-all flex items-center justify-center gap-2" id="saveStockBtn"><span class="material-symbols-outlined text-[18px]">save</span><span>Simpan ke Gudang</span></button></div></div><!-- Toast Notification --><div class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300" id="toastNotification"><div class="px-4 py-2 rounded-full bg-gray-900/90 backdrop-blur-md text-white text-[12px] font-medium shadow-xl flex items-center gap-2 border border-white/20"><span class="material-symbols-outlined text-[16px] text-emerald-400">check_circle</span><span id="toastMessage">Stok berhasil diperbarui!</span></div></div></main><!-- Reference-Accurate Floating Glass Bottom Navigation Bar (Ref: IMAGE_17) --><nav class="fixed bottom-0 w-full z-50 pb-safe pointer-events-none"><div class="px-5 mb-3 pointer-events-auto"><div class="h-16 rounded-full bg-white/90 backdrop-blur-2xl border border-white/90 shadow-nav-glass flex items-center justify-around px-2 relative"><!-- 1. Home --><a class="flex flex-col items-center justify-center flex-1 h-full text-gray-400 hover:text-emerald-700 transition-colors gap-0.5" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="text-[10px] font-medium">Home</span></a><!-- 2. Categories / Stok (Active tab in reference look) --><a class="flex flex-col items-center justify-center flex-1 h-full text-emerald-600 font-bold transition-colors gap-0.5" href="#"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">grid_view</span><span class="text-[10px] font-bold">Stok</span></a><!-- 3. Center Highlight Cart Pill (Emerald circle with badge, just like IMAGE_17) --><div class="flex items-center justify-center px-1"><a class="relative w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-[0_6px_18px_rgba(5,150,105,0.45)] flex items-center justify-center active:scale-95 transition-transform" href="#"><span class="material-symbols-outlined text-[22px]">shopping_basket</span><span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#EF4444] text-[10px] text-white font-bold flex items-center justify-center ring-2 ring-white">3</span></a></div><!-- 4. Orders / Transaksi --><a class="flex flex-col items-center justify-center flex-1 h-full text-gray-400 hover:text-emerald-700 transition-colors gap-0.5" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="text-[10px] font-medium">Orders</span></a><!-- 5. Profile --><a class="flex flex-col items-center justify-center flex-1 h-full text-gray-400 hover:text-emerald-700 transition-colors gap-0.5" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="text-[10px] font-medium">Profile</span></a></div></div></nav><script>
+    (function() {
+      // Stepper Counters Logic
+      document.querySelectorAll('.stock-item').forEach(card => {
+        const btnMinus = card.querySelector('.btn-decrease');
+        const btnPlus = card.querySelector('.btn-increase');
+        const label = card.querySelector('.counter-label');
+        const stockVal = card.querySelector('.stock-val');
+
+        if (btnMinus && btnPlus && label) {
+          btnPlus.addEventListener('click', (e) => {
+            e.stopPropagation();
+            let current = parseFloat(label.textContent);
+            current = Math.round((current + 1) * 10) / 10;
+            label.textContent = current;
+            if (stockVal) stockVal.textContent = current;
+            triggerToast("Stok diperbarui (+1)");
+          });
+
+          btnMinus.addEventListener('click', (e) => {
+            e.stopPropagation();
+            let current = parseFloat(label.textContent);
+            if (current > 0) {
+              current = Math.round((current - 1) * 10) / 10;
+              label.textContent = current;
+              if (stockVal) stockVal.textContent = current;
+              triggerToast("Stok dikurangi (-1)");
+            }
+          });
+        }
+      });
+
+      // Chip Filter Toggling
+      const chips = document.querySelectorAll('.chip-filter');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => {
+            c.classList.remove('bg-emerald-600', 'text-white', 'shadow-[0_4px_14px_rgba(5,150,105,0.35)]');
+            c.classList.add('bg-white/80', 'text-gray-600', 'border', 'border-white/80');
+          });
+          chip.classList.add('bg-emerald-600', 'text-white', 'shadow-[0_4px_14px_rgba(5,150,105,0.35)]');
+          chip.classList.remove('bg-white/80', 'text-gray-600', 'border');
+        });
+      });
+
+      // Search Filtering
+      const searchInput = document.getElementById('stockSearchInput');
+      const stockItems = document.querySelectorAll('.stock-item');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          const query = e.target.value.toLowerCase().trim();
+          stockItems.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            if (text.includes(query)) {
+              item.style.display = 'flex';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      }
+
+      // Modal Add Handling
+      const openAddBtn = document.getElementById('openAddModalBtn');
+      const closeAddBtn = document.getElementById('closeAddModalBtn');
+      const addModal = document.getElementById('addStockModal');
+      const modalContent = addModal ? addModal.querySelector('div') : null;
+      const saveStockBtn = document.getElementById('saveStockBtn');
+
+      function openModal() {
+        if (!addModal || !modalContent) return;
+        addModal.classList.remove('pointer-events-none', 'opacity-0');
+        addModal.classList.add('opacity-100');
+        modalContent.classList.remove('translate-y-full');
+        modalContent.classList.add('translate-y-0');
+      }
+
+      function closeModal() {
+        if (!addModal || !modalContent) return;
+        modalContent.classList.remove('translate-y-0');
+        modalContent.classList.add('translate-y-full');
+        setTimeout(() => {
+          addModal.classList.remove('opacity-100');
+          addModal.classList.add('opacity-0', 'pointer-events-none');
+        }, 250);
+      }
+
+      if (openAddBtn) openAddBtn.addEventListener('click', openModal);
+      if (closeAddBtn) closeAddBtn.addEventListener('click', closeModal);
+      if (addModal) {
+        addModal.addEventListener('click', (e) => {
+          if (e.target === addModal) closeModal();
+        });
+      }
+
+      if (saveStockBtn) {
+        saveStockBtn.addEventListener('click', () => {
+          closeModal();
+          triggerToast("Bahan baru berhasil didaftarkan!");
+        });
+      }
+
+      // Toast Utility
+      function triggerToast(message) {
+        const toast = document.getElementById('toastNotification');
+        const msg = document.getElementById('toastMessage');
+        if (!toast || !msg) return;
+        msg.textContent = message;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2000);
+      }
+    })();
+  </script></body></html>

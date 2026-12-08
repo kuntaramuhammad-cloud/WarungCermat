@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WarungCermat - Pasar Surplus Pangan</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Phosphor Icons for iOS-style clean iconography -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F0FDF4',
+              100: '#DCFCE7',
+              200: '#BBF7D0',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              emerald: '#0e9f6e',
+              teal: '#0d9488'
+            },
+            pastel: {
+              mint: '#E6F7F0',
+              cream: '#FFF7EC',
+              apricot: '#FFEDD5',
+              peach: '#FEF3C7'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'San Francisco', 'SF Pro Text', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(16, 185, 129, 0.08)',
+            'card': '0 10px 25px -5px rgba(22, 101, 52, 0.06), 0 8px 10px -6px rgba(22, 101, 52, 0.04)',
+            'nav': '0 -4px 20px -2px rgba(15, 23, 42, 0.05)',
+            'float-btn': '0 10px 20px -3px rgba(5, 150, 105, 0.35)'
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Glassmorphism Styles -->
+<style data-purpose="glassmorphic-theme">
+    body {
+      background: linear-gradient(165deg, #DEF7EC 0%, #EBF8F2 20%, #FFF8EE 65%, #FEEFDE 100%);
+      min-height: 100vh;
+      color: #1F2937;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .glass-banner {
+      background: linear-gradient(135deg, rgba(209, 250, 229, 0.85) 0%, rgba(254, 243, 199, 0.65) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    /* Hide scrollbar for category pills horizontal scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<!-- END: Custom Glassmorphism Styles -->
+</head>
+<body class="flex justify-center items-start min-h-screen p-0 sm:py-6 antialiased selection:bg-brand-500 selection:text-white">
+<!-- Mobile Container mimicking iOS Frame -->
+<main class="w-full max-w-[420px] bg-transparent min-h-screen relative flex flex-col pb-32 overflow-hidden shadow-2xl sm:rounded-[44px] border border-white/60">
+<!-- BEGIN: iOS StatusBar -->
+<header class="w-full pt-3 px-7 flex justify-between items-center z-50 text-slate-800" data-purpose="status-bar">
+<span class="text-sm font-semibold tracking-tight">9:41</span>
+<div class="flex items-center space-x-2 text-xs">
+<i class="ph-bold ph-cell-signal-full text-sm"></i>
+<i class="ph-bold ph-wifi-high text-sm"></i>
+<i class="ph-bold ph-battery-charging text-base"></i>
+</div>
+</header>
+<!-- END: iOS StatusBar -->
+<!-- BEGIN: TopBar Header -->
+<section class="px-5 pt-3 pb-2 flex items-center justify-between" data-purpose="main-header">
+<!-- Title & Branding -->
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+<i class="ph-fill ph-plant text-xl"></i>
+</div>
+<div>
+<h1 class="text-lg font-bold text-gray-900 leading-tight flex items-center gap-1.5">
+            WarungCermat
+            <span class="text-[11px] font-medium bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">Surplus</span>
+</h1>
+<p class="text-xs text-emerald-800 font-medium flex items-center gap-1">
+<i class="ph-fill ph-map-pin text-emerald-600"></i>
+            Penyelamatan Pangan Terdekat
+          </p>
+</div>
+</div>
+<!-- Action Icons (Notification & Profile) -->
+<div class="flex items-center space-x-2">
+<button aria-label="Notifikasi" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-700 shadow-sm relative hover:bg-white transition-all active:scale-95" type="button">
+<i class="ph ph-bell text-lg"></i>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-amber-500 rounded-full ring-2 ring-white"></span>
+</button>
+<button aria-label="Profil Pengguna" class="w-10 h-10 rounded-full glass-card overflow-hidden p-0.5 border border-white shadow-sm active:scale-95 transition-all" type="button">
+<img alt="Foto Profil Bu Sri" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsVe_bLhkWQAfHewmAbtxT75slihuUw2j3PVEoujK-zkrXpzW0uZ9g8wle_up81dNi1oRf5FGwQVyXVm1p9UzxVk1hte-mGoG0JWPOvi0Zgsl11Uz8-oMxlDepDhjz1bglllr6NbAIhUpNj_wXF5YaL85mHaolARbdMU9VZF0gxexfrM9R1iywy144vMWurIx9V-HiRTZPFH73ZFAyke3HX6DjUXUvt39jpAKr_bJn"/>
+</button>
+</div>
+</section>
+<!-- END: TopBar Header -->
+<!-- BEGIN: Hero Glass Banner -->
+<section class="px-5 mt-2" data-purpose="hero-callout">
+<div class="glass-banner rounded-3xl p-5 shadow-glass relative overflow-hidden">
+<!-- Floating organic decorative blobs -->
+<div class="absolute -right-6 -bottom-6 w-32 h-32 bg-emerald-300/30 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -left-6 -top-6 w-28 h-28 bg-amber-300/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="relative z-10">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-semibold tracking-wide mb-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping"></span>
+            ZERO FOOD WASTE
+          </div>
+<h2 class="text-base font-bold text-gray-900 leading-snug">
+            142 kg bahan pangan terselamatkan pekan ini!
+          </h2>
+<p class="text-xs text-gray-700 mt-1 leading-relaxed max-w-[280px]">
+            Bantu UMKM kuliner kurangi limbah dengan menyalurkan sisa layak untuk pakan, kompos, &amp; eco-enzyme.
+          </p>
+<div class="mt-4 flex items-center justify-between">
+<button class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-float-btn active:scale-95 transition-all hover:brightness-105" type="button">
+<span>Buat Penawaran Bahan</span>
+<i class="ph-bold ph-plus-circle text-sm"></i>
+</button>
+<span class="text-[11px] font-medium text-emerald-800 bg-emerald-100/70 px-2.5 py-1 rounded-xl">
+              🌱 +34 Warung Mitra
+            </span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Hero Glass Banner -->
+<!-- BEGIN: Search and Filter Control -->
+<section class="px-5 mt-4 space-y-3" data-purpose="search-and-filters">
+<!-- Search Bar -->
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<i class="ph ph-magnifying-glass text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-lg"></i>
+<input class="w-full glass-input rounded-2xl pl-10 pr-4 py-3 text-xs placeholder:text-gray-400 text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 shadow-sm border border-white/80" placeholder="Cari pakan ternak, ampas, sisa sayur..." type="text"/>
+</div>
+<button aria-label="Buka Filter Kategori" class="w-11 h-11 bg-emerald-600 text-white rounded-2xl flex items-center justify-center shadow-md shadow-emerald-600/30 active:scale-95 hover:bg-emerald-700 transition-all flex-shrink-0" type="button">
+<i class="ph-bold ph-sliders-horizontal text-lg"></i>
+</button>
+</div>
+<!-- Filter Pills -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 text-xs">
+<button class="px-4 py-2 rounded-2xl bg-emerald-600 text-white font-medium shadow-sm whitespace-nowrap active:scale-95 transition-all" type="button">
+          Semua (24)
+        </button>
+<button class="px-4 py-2 rounded-2xl glass-card text-gray-700 font-medium border border-white whitespace-nowrap hover:bg-white active:scale-95 transition-all" type="button">
+          Pakan Ternak (16)
+        </button>
+<button class="px-4 py-2 rounded-2xl glass-card text-gray-700 font-medium border border-white whitespace-nowrap hover:bg-white active:scale-95 transition-all" type="button">
+          Bahan Kompos (8)
+        </button>
+<button class="px-4 py-2 rounded-2xl glass-card text-gray-700 font-medium border border-white whitespace-nowrap hover:bg-white active:scale-95 transition-all" type="button">
+          Eco-Enzyme
+        </button>
+</div>
+</section>
+<!-- END: Search and Filter Control -->
+<!-- BEGIN: Surplus Items Marketplace List -->
+<section class="px-5 mt-4 space-y-4" data-purpose="surplus-food-feed">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+<i class="ph-fill ph-sparkle text-amber-500"></i>
+          Bahan Siap Jemput Hari Ini
+        </h3>
+<span class="text-xs font-semibold text-emerald-700">Urutkan: Terdekat</span>
+</div>
+<!-- Item Card 1: Sisa Sayuran Hijau & Kol -->
+<article class="glass-card rounded-[26px] p-3.5 shadow-card hover:shadow-lg transition-all duration-300 relative border border-white">
+<div class="flex gap-3.5">
+<!-- Thumbnail Image -->
+<div class="w-24 h-24 rounded-2xl overflow-hidden relative flex-shrink-0 bg-emerald-50 border border-white/60">
+<img alt="Sisa Sayuran Hijau dan Kol" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwMA2QrccE08_R59K3J4hveQxO9GWxwXQ8kJVlEWmAO-Mu030FOydb7QpNda9Vz5d1X54EAH_hB3-AFQfJftnfxiuH8KGoA_MsX-kydVWKy5zZMmzSzYlgbcDWzLpmsWxCHuJcJhmQrBivFZvRJe_0wLYMo2B3QE7SRzoQVtgMcpgPhdVMI1Uksf5x2du7C4YxS2ellXNe021LJ-1w6SG2S68bDr17YN--cYrB4BCz"/>
+<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-lg bg-emerald-600/90 backdrop-blur-sm text-[10px] font-bold text-white uppercase tracking-wider">
+              5 kg
+            </span>
+</div>
+<!-- Content Details -->
+<div class="flex-1 flex flex-col justify-between py-0.5">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="text-[10px] font-semibold bg-emerald-100/90 text-emerald-800 px-2 py-0.5 rounded-md">
+                  Pakan Ternak
+                </span>
+<span class="text-xs font-extrabold text-emerald-600 tracking-wide uppercase bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
+                  GRATIS
+                </span>
+</div>
+<h4 class="text-sm font-bold text-gray-900 mt-1 line-clamp-1 leading-snug">
+                Sisa Sayuran Hijau &amp; Kol
+              </h4>
+<div class="flex items-center gap-1 text-[11px] text-gray-600 mt-1">
+<i class="ph-fill ph-storefront text-emerald-600 text-xs"></i>
+<span class="font-medium">Warung Bu Sri</span>
+<span class="text-gray-400">•</span>
+<span class="text-emerald-700 font-semibold">0.8 km</span>
+</div>
+</div>
+<!-- Schedule & Action -->
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-gray-100/70">
+<span class="text-[11px] text-amber-700 font-medium flex items-center gap-1">
+<i class="ph ph-clock"></i> 16:00 - 18:00 WIB
+              </span>
+<button class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition-all" type="button">
+                Ajukan Ambil
+              </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Item Card 2: Ampas Tahu Segar -->
+<article class="glass-card rounded-[26px] p-3.5 shadow-card hover:shadow-lg transition-all duration-300 relative border border-white">
+<div class="flex gap-3.5">
+<!-- Thumbnail Image -->
+<div class="w-24 h-24 rounded-2xl overflow-hidden relative flex-shrink-0 bg-amber-50 border border-white/60">
+<img alt="Ampas Tahu Segar Bio Konversi" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIGnPwwg9L_CkiCzdhV3oB-JWavJQtFWNZ0rwj7FVE8gyv4hS-HS86sm7sYYie1Wbwu-2Cp2oOPHt3AEA91YbFVOFkQ287pkQKdjiEOAYT4rg2ti6F1aj1CQcwToACv8eREaYMWbqttsgBXgjx0tK8l6MaOKa4tIjDdJallDGm4tR3Zp1gQCSl25kswmxXit9BIPEvEljnysJJcvibpc3Zjlc9FCN7QrfD6YdhVV03"/>
+<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-lg bg-emerald-600/90 backdrop-blur-sm text-[10px] font-bold text-white uppercase tracking-wider">
+              8 kg
+            </span>
+</div>
+<!-- Content Details -->
+<div class="flex-1 flex flex-col justify-between py-0.5">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="text-[10px] font-semibold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-md">
+                  Maggot &amp; Unggas
+                </span>
+<span class="text-xs font-bold text-gray-900 bg-amber-50/80 px-2 py-0.5 rounded-lg border border-amber-200">
+                  Rp 10.000 <span class="text-[9px] font-normal text-gray-500">(simbolis)</span>
+</span>
+</div>
+<h4 class="text-sm font-bold text-gray-900 mt-1 line-clamp-1 leading-snug">
+                Ampas Tahu Segar Padat
+              </h4>
+<div class="flex items-center gap-1 text-[11px] text-gray-600 mt-1">
+<i class="ph-fill ph-storefront text-emerald-600 text-xs"></i>
+<span class="font-medium">Dapur Bu Yanti</span>
+<span class="text-gray-400">•</span>
+<span class="text-emerald-700 font-semibold">1.2 km</span>
+</div>
+</div>
+<!-- Schedule & Action -->
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-gray-100/70">
+<span class="text-[11px] text-emerald-800 font-medium flex items-center gap-1">
+<i class="ph-fill ph-check-circle text-emerald-600"></i> Segar baru peras
+              </span>
+<button class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition-all" type="button">
+                Ajukan Ambil
+              </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Item Card 3: Kulit Buah & Nanas Organik -->
+<article class="glass-card rounded-[26px] p-3.5 shadow-card hover:shadow-lg transition-all duration-300 relative border border-white">
+<div class="flex gap-3.5">
+<!-- Thumbnail Image -->
+<div class="w-24 h-24 rounded-2xl overflow-hidden relative flex-shrink-0 bg-orange-50 border border-white/60">
+<img alt="Kulit Buah dan Nanas Organik" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYePiK5rAU6uGx6oMVeF37o5RpseKSaa8JjDg50Zc-Y1bITXdwJ7J3JhxKI_e4KOsT1OBV-FcjkfR_W1ewuJmUcNmgXbqwb62enxMPJ4bpVd0azMlnEj27OYWxC2pAeoZfAYkVQoQkgvIem9UQOOhbSNfOb5wwzGEaC7qoPjKHqNlVloIVpME89VjpPVc4p_922eMMZttr23tLe6mhyOlSAG10WAM0IMsi2ZsV8GwV"/>
+<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-lg bg-emerald-600/90 backdrop-blur-sm text-[10px] font-bold text-white uppercase tracking-wider">
+              10 kg
+            </span>
+</div>
+<!-- Content Details -->
+<div class="flex-1 flex flex-col justify-between py-0.5">
+<div>
+<div class="flex items-center justify-between gap-1">
+<span class="text-[10px] font-semibold bg-emerald-100/80 text-teal-800 px-2 py-0.5 rounded-md">
+                  Kompos &amp; Eco-Enzyme
+                </span>
+<span class="text-xs font-extrabold text-emerald-600 tracking-wide uppercase bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
+                  GRATIS
+                </span>
+</div>
+<h4 class="text-sm font-bold text-gray-900 mt-1 line-clamp-1 leading-snug">
+                Kulit Buah &amp; Nanas Organik
+              </h4>
+<div class="flex items-center gap-1 text-[11px] text-gray-600 mt-1">
+<i class="ph-fill ph-storefront text-emerald-600 text-xs"></i>
+<span class="font-medium">Kedai Jus Margo</span>
+<span class="text-gray-400">•</span>
+<span class="text-emerald-700 font-semibold">2.1 km</span>
+</div>
+</div>
+<!-- Schedule & Action -->
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-gray-100/70">
+<span class="text-[11px] text-amber-700 font-medium flex items-center gap-1">
+<i class="ph ph-clock"></i> Ambil sebelum 20:00 WIB
+              </span>
+<button class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition-all" type="button">
+                Ajukan Ambil
+              </button>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- END: Surplus Items Marketplace List -->
+<!-- BEGIN: Educational Impact Glass Footer Card -->
+<section class="px-5 mt-5 mb-3" data-purpose="eco-education-card">
+<div class="glass-card rounded-2xl p-3.5 border border-emerald-200/50 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 flex items-center justify-center flex-shrink-0">
+<i class="ph-fill ph-globe-hemisphere-east text-2xl"></i>
+</div>
+<div>
+<h5 class="text-xs font-bold text-gray-900 leading-tight">Pahlawan Sirkular Pangan</h5>
+<p class="text-[11px] text-gray-600 mt-0.5 leading-snug">
+            Setiap kg bahan yang disalurkan mencegah emisi gas metana di TPA. Bersama warung ciptakan nol sampah!
+          </p>
+</div>
+</div>
+</section>
+<!-- END: Educational Impact Glass Footer Card -->
+<!-- BEGIN: Floating Glass Bottom Navigation -->
+<nav class="fixed bottom-0 max-w-[420px] w-full glass-nav px-5 py-2.5 flex items-center justify-between z-50 rounded-t-[30px] shadow-nav" data-purpose="bottom-navigation">
+<!-- Home Tab -->
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-emerald-600 transition-colors" href="#">
+<i class="ph ph-house text-2xl"></i>
+<span class="text-[10px] font-medium">Beranda</span>
+</a>
+<!-- Stok Warung Tab -->
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-emerald-600 transition-colors" href="#">
+<i class="ph ph-squares-four text-2xl"></i>
+<span class="text-[10px] font-medium">Stok</span>
+</a>
+<!-- Middle Primary Center Action (Belanja / Keranjang Surplus) -->
+<div class="relative -top-5">
+<button aria-label="Keranjang Belanja" class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-float-btn active:scale-95 transition-transform border-4 border-white/90" type="button">
+<i class="ph-bold ph-shopping-bag-open text-2xl"></i>
+<span class="absolute top-0 right-0 w-4 h-4 bg-amber-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center ring-2 ring-white">
+            3
+          </span>
+</button>
+</div>
+<!-- Pasar Surplus Tab (ACTIVE) -->
+<a class="flex flex-col items-center gap-1 text-emerald-700 font-semibold" href="#">
+<i class="ph-fill ph-recycle text-2xl"></i>
+<span class="text-[10px] font-bold">Pasar</span>
+</a>
+<!-- Profil Warung Tab -->
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-emerald-600 transition-colors" href="#">
+<i class="ph ph-user text-2xl"></i>
+<span class="text-[10px] font-medium">Profil</span>
+</a>
+</nav>
+<!-- END: Floating Glass Bottom Navigation -->
+</main>
+</body></html>

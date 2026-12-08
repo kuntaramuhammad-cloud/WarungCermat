@@ -1,0 +1,6 @@
+{
+  "name": "WarungCermat",
+  "description": "Platform manajemen stok dapur UMKM, rencana belanja cerdas, dan pasar surplus pangan nol limbah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

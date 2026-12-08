@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#00855d",
+            "primary-dark": "#006948",
+            "primary-container": "#e1f8ee",
+            "on-primary": "#ffffff",
+            "surface": "#f5fbf7",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#122019",
+            "on-surface-variant": "#5a6e63",
+            "secondary-mint": "#34d399",
+            "accent-orange": "#ff8c42",
+            "accent-warm": "#fff7ed"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          },
+          borderRadius: {
+            '3xl': '1.75rem',
+            '4xl': '2.25rem'
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .glass-banner {
+      background: linear-gradient(135deg, rgba(220, 252, 237, 0.92) 0%, rgba(200, 245, 226, 0.75) 50%, rgba(254, 243, 232, 0.85) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#ebfef5] via-[#f4faf6] to-[#fff5ec] text-[#14231b] antialiased relative overflow-x-hidden selection:bg-[#34d399]/30">
+<!-- Ambient Glow Background Effects -->
+<div class="fixed top-0 left-0 w-80 h-80 bg-emerald-200/40 rounded-full blur-3xl pointer-events-none -z-10 -translate-x-1/4 -translate-y-1/4"></div>
+<div class="fixed top-1/3 -right-20 w-88 h-88 bg-orange-100/60 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="fixed bottom-24 -left-16 w-72 h-72 bg-teal-100/50 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- iOS Top Status Bar Simulated -->
+<div class="sticky top-0 z-50 pt-safe bg-gradient-to-b from-[#ebfef5]/90 via-[#ebfef5]/70 to-transparent backdrop-blur-md">
+<div class="h-11 px-7 flex items-center justify-between text-xs font-semibold tracking-tight text-[#11231a]">
+<span>9:41</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[15px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+<!-- App Header: Profile, Store Location & Notification Bell -->
+<header class="px-5 pb-3 flex items-center justify-between gap-3">
+<!-- Location & Store Identity (Ref: Deliver to Home - 123 Green St) -->
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full overflow-hidden p-0.5 bg-white shadow-sm ring-2 ring-emerald-500/20 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-full" data-alt="Portrait Bu Sri" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkqwmYl4qEWqcVz6aNDGKjuXkFky5_RZTQIZysSmrmQYDxS8eSVpMPEhl6JSGUGZnxrC_WXwd-OKHcz6Vnt1Jto_qSX3EMjdr4Kgy-0PF8ChYsvd_1_G1CSnMoZmEbdMY6ZtmbwD7dAX4a0-usJ1y_unDhrk1pvnHQX1iXJSDhc9mk_v3caklQlEFWQjY0okQoMyuAQH9OF6f9W2wk0_u65kyOg7aPFqQF1IBJHSWH"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1 text-[11px] font-medium text-[#5a6e63]">
+<span class="material-symbols-outlined text-[14px] text-emerald-600">location_on</span>
+<span>Warung Bu Sri • Zero Waste</span>
+<span class="material-symbols-outlined text-[13px] text-gray-400">expand_more</span>
+</div>
+<span class="text-sm font-bold text-[#11231a] tracking-tight">Kebayoran Baru, Jaksel</span>
+</div>
+</div>
+<!-- Action Button: Glass Notif Bell -->
+<button aria-label="Notifikasi" class="relative w-10 h-10 rounded-full bg-white/90 shadow-sm border border-white flex items-center justify-center text-[#1c2e24] hover:bg-white transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
+</button>
+</header>
+</div>
+<!-- Main Scrollable Content -->
+<main class="flex flex-col px-5 pt-1 pb-32 gap-5 w-full max-w-md mx-auto">
+<!-- Search Bar with Green Circular Filter Button (Identical to Ref Image 17) -->
+<div class="relative flex items-center w-full">
+<div class="relative flex-1 flex items-center h-12 bg-white/85 backdrop-blur-md rounded-full px-4 shadow-[0_4px_20px_-4px_rgba(0,133,93,0.06)] border border-white">
+<span class="material-symbols-outlined text-[20px] text-gray-400 mr-2.5">search</span>
+<input class="w-full bg-transparent border-0 p-0 text-[13px] text-[#122019] placeholder:text-gray-400 font-medium focus:ring-0 focus:outline-none" placeholder="Cari bahan dapur, sayur, sisa..." type="text"/>
+</div>
+<button aria-label="Filter" class="ml-2 w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-700/20 active:scale-95 transition-transform flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<!-- Promo / Hero Banner (Mint Glass Card with 3D Basket & Shop Now Pill) -->
+<div class="relative w-full rounded-3xl overflow-hidden glass-banner p-5 shadow-[0_10px_28px_-6px_rgba(0,105,72,0.12)]">
+<!-- Glow ambient circle inside banner -->
+<div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-emerald-300/30 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between gap-2 relative z-10">
+<div class="flex flex-col items-start max-w-[58%]">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/70 text-emerald-800 text-[10px] font-bold tracking-wide uppercase mb-1.5 shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Zero Waste Warung
+          </span>
+<h2 class="text-[17px] font-extrabold text-[#0c3120] leading-tight mb-1">
+            Kelola Cermat, <br/>Nol Bahan Terbuang
+          </h2>
+<p class="text-[11px] text-[#345344] font-medium leading-relaxed mb-3">
+            Peringatan otomatis &amp; hemat biaya dapur s/d 30%.
+          </p>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-[12px] font-bold shadow-md shadow-emerald-900/15 active:scale-95 transition-all">
+<span>Cek Rekomendasi</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- 3D Organic Basket Image -->
+<div class="relative w-28 h-28 flex-shrink-0 flex items-center justify-center">
+<img class="w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(0,80,50,0.18)]" data-alt="Keranjang sayuran segar 3D WarungCermat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8n87HNwN9PNifoWdY3YZbRzM7eGrxiE6aw8xgpM5Jukn3S9K7GawYjWuqBG2Fb_08UMnxPX0lETqf_vV6gFXD07PRv7Yn4MufMSEH9fW9zo_82QaTeyXUWpeQQr9dXFfMtFTKtfU8MY5xOqJQxfZm8SCZ-ibHkATZhs2XQCIk_jhOLdBMJSrWByvpzo1PzzmWuwzt36CANZ51AhpW74kLXC04NYWh6TdZl7y6iwF9"/>
+</div>
+</div>
+</div>
+<!-- Quick Categories / Actions Grid (Identical soft pastel 4x2 / 4x1 grid from Image 17) -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-[#14261d]">Kategori Bahan</span>
+<button class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Semua</button>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<!-- Sayuran (Soft Green) -->
+<div class="flex flex-col items-center gap-1.5 cursor-pointer group">
+<div class="w-14 h-14 rounded-2xl bg-[#e6f8ee] border border-white/80 shadow-sm flex items-center justify-center text-emerald-700 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">nutrition</span>
+</div>
+<span class="text-[11px] font-semibold text-[#1e3025] text-center">Sayuran</span>
+</div>
+<!-- Bahan Pokok (Soft Orange / Peach) -->
+<div class="flex flex-col items-center gap-1.5 cursor-pointer group">
+<div class="w-14 h-14 rounded-2xl bg-[#fff0e6] border border-white/80 shadow-sm flex items-center justify-center text-[#ff8038] group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">bakery_dining</span>
+</div>
+<span class="text-[11px] font-semibold text-[#1e3025] text-center">Bahan Pokok</span>
+</div>
+<!-- Bumbu Dapur (Soft Blue / Teal) -->
+<div class="flex flex-col items-center gap-1.5 cursor-pointer group">
+<div class="w-14 h-14 rounded-2xl bg-[#e6f3fa] border border-white/80 shadow-sm flex items-center justify-center text-[#0284c7] group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">soup_kitchen</span>
+</div>
+<span class="text-[11px] font-semibold text-[#1e3025] text-center">Bumbu Dapur</span>
+</div>
+<!-- Bahan Berlebih (Soft Yellow / Amber) -->
+<div class="flex flex-col items-center gap-1.5 cursor-pointer group">
+<div class="w-14 h-14 rounded-2xl bg-[#fef6e2] border border-white/80 shadow-sm flex items-center justify-center text-[#d97706] group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">storefront</span>
+</div>
+<span class="text-[11px] font-semibold text-[#1e3025] text-center">Jual Surplus</span>
+</div>
+</div>
+</div>
+<!-- Flash Deals / Perlu Tindakan Kritis (Horizontal Scroll / Grid like Banana, Apple, Orange in Ref 17) -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-[#14261d]">Perlu Tindakan</span>
+<!-- Countdown Badge ala Ref Image 17 -->
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200/60 text-rose-600 text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>02 : 45 : 30</span>
+</div>
+</div>
+<button class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Lihat Semua</button>
+</div>
+<!-- 3 Products Grid (Banana, Apple, Orange style cards with (+) Emerald Button) -->
+<div class="grid grid-cols-3 gap-2.5">
+<!-- Item 1: Tomat Merah (Kritis) -->
+<div class="relative bg-white/90 backdrop-blur-md rounded-2xl p-2.5 shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-white flex flex-col justify-between">
+<div class="relative w-full aspect-square rounded-xl bg-[#f5fbf7] overflow-hidden mb-2 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Tomat Merah Segar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiIUZWBZ6mYSTfPz7obx5VtoiV63UQuSiOd4eKUhEpEQ-6xO7p-vOO_FntPXucbzfsGvAKwYVwNpnjdovjmP89nUk_2ynBw5iOpLQtgA9N1xhc2L6og28R3O1aJf3qKmoVnSXHgoFpg8Rx4VWJUKDeGwFgZ1vVO-BD7WnGukJEw9RrSlsgahqgpcCwMutrvi2e4ny18BO97sKAiAIOfAqXqlEzwTaPlUtdg2nk-zkc"/>
+<span class="absolute top-1 left-1 px-1.5 py-0.2 rounded-md bg-rose-500 text-white text-[9px] font-bold">Sisa 0.5kg</span>
+</div>
+<div>
+<h3 class="text-xs font-bold text-[#14231b] truncate">Tomat Segar</h3>
+<p class="text-[10px] text-gray-500">Stok Kritis</p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1">
+<span class="text-xs font-extrabold text-[#11231a]">Rp 4.500</span>
+<button aria-label="Restok Cepat" class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm hover:bg-emerald-700 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+</div>
+</div>
+<!-- Item 2: Tahu Sutra Putih (Besok Expire) -->
+<div class="relative bg-white/90 backdrop-blur-md rounded-2xl p-2.5 shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-white flex flex-col justify-between">
+<div class="relative w-full aspect-square rounded-xl bg-[#fdf8f4] overflow-hidden mb-2 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Tahu Sutra Putih" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEiGgmAyI_mt9F4Q4AmYH1MrfRf5f6g5yYhzNDLIgWbEHWVZTAzvKPFB41QH-EnMiXH6LpaI13bXco_hz1irWImcu3umgw9zvbo3endYRfhl5biFk-S6TJPuNw9oeMXjSg8OroykDOlNO5R__epmCYRk_WE9Ixuw1NYyigngtjbyMUk4_jZM3WSC7Vip-5yVEaOgBts6kt-9K0PL9DGGxQsiS1KoQdwm84nMCaU9j3"/>
+<span class="absolute top-1 left-1 px-1.5 py-0.2 rounded-md bg-amber-500 text-white text-[9px] font-bold">H-1 Exp</span>
+</div>
+<div>
+<h3 class="text-xs font-bold text-[#14231b] truncate">Tahu Sutra</h3>
+<p class="text-[10px] text-gray-500">10 Bungkus</p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1">
+<span class="text-xs font-extrabold text-[#11231a]">Rp 6.000</span>
+<button aria-label="Olah Menu" class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm hover:bg-emerald-700 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+</div>
+</div>
+<!-- Item 3: Sayur Lodeh (Resep Penyelamat) -->
+<div class="relative bg-white/90 backdrop-blur-md rounded-2xl p-2.5 shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-white flex flex-col justify-between">
+<div class="relative w-full aspect-square rounded-xl bg-[#f5fbf7] overflow-hidden mb-2 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Sayur Lodeh Istimewa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqVR2YuCflTrFWR28V23b67KQeF_UIzcR2wZMpqrNeJlEsy6gmWU5HPPAUqdmgDkx2mIO-o94OvKB0LkXKD1JddKgT6GotWt-rFxZpPh2y-iULJTZ7-QeFB6p5WRQYHO45-SJbJKf19EIM1waBAfg83gITuYsrAW_jQIpGKo4_l4_9-8ojSwonqnqLS5vLaQ6R-k5sSPuaxxMOoOc3543WojlrD1EysdTAEJKDn3qq"/>
+<span class="absolute top-1 left-1 px-1.5 py-0.2 rounded-md bg-emerald-600 text-white text-[9px] font-bold">Ide Menu</span>
+</div>
+<div>
+<h3 class="text-xs font-bold text-[#14231b] truncate">Sayur Lodeh</h3>
+<p class="text-[10px] text-gray-500">Hemat 45k</p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1">
+<span class="text-xs font-extrabold text-[#11231a]">4 Porsi</span>
+<button aria-label="Terapkan" class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm hover:bg-emerald-700 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[15px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Ringkasan Efisiensi Zero-Waste Dapur (Best Selling / Impact Section from Ref 17) -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-[#14261d]">Dampak &amp; Penghematan</span>
+<button class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Detail</button>
+</div>
+<!-- Glass Card Impact Stats -->
+<div class="glass-card rounded-3xl p-4 shadow-[0_6px_20px_rgba(0,105,72,0.06)] flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-2xl bg-emerald-100/70 text-emerald-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">eco</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-gray-500">Penyelamatan Pekan Ini</p>
+<h4 class="text-base font-extrabold text-[#11231a]">38.5 kg Tercegah</h4>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-block px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
+              +18% Hemat
+            </span>
+<p class="text-[11px] font-semibold text-gray-400 mt-0.5">Rp 620.000</p>
+</div>
+</div>
+<!-- Weekly Progress Pills ala Clean Minimalist Chart -->
+<div class="pt-2 border-t border-gray-100 flex items-center justify-between gap-1.5 text-center">
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-full bg-emerald-50 h-10 rounded-full relative flex items-end justify-center overflow-hidden">
+<div class="w-full bg-emerald-500/70 h-[65%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-semibold text-gray-400">Sn</span>
+</div>
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-full bg-emerald-50 h-10 rounded-full relative flex items-end justify-center overflow-hidden">
+<div class="w-full bg-emerald-500/70 h-[75%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-semibold text-gray-400">Sl</span>
+</div>
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-full bg-emerald-50 h-10 rounded-full relative flex items-end justify-center overflow-hidden">
+<div class="w-full bg-emerald-500/80 h-[85%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-semibold text-gray-400">Rb</span>
+</div>
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-full bg-emerald-50 h-10 rounded-full relative flex items-end justify-center overflow-hidden">
+<div class="w-full bg-emerald-500/70 h-[70%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-semibold text-gray-400">Km</span>
+</div>
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-full bg-emerald-50 h-10 rounded-full relative flex items-end justify-center overflow-hidden">
+<div class="w-full bg-emerald-500/90 h-[92%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-semibold text-gray-400">Jm</span>
+</div>
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-full bg-emerald-100 h-10 rounded-full relative flex items-end justify-center overflow-hidden">
+<div class="w-full bg-emerald-600 h-[98%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-emerald-700">Sb</span>
+</div>
+<div class="flex flex-col items-center gap-1 flex-1">
+<div class="w-full bg-emerald-100 h-10 rounded-full relative flex items-end justify-center overflow-hidden">
+<div class="w-full bg-emerald-600 h-[94%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-emerald-700">Mg</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Kitchen Items List (Vertical card style like Reference 17 Right screens) -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-[#14261d]">Inventori Siap Olah</span>
+<button class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Kelola</button>
+</div>
+<div class="flex flex-col gap-2">
+<div class="glass-card rounded-2xl p-3 flex items-center justify-between shadow-xs">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 text-xl font-bold">
+<span class="material-symbols-outlined text-[24px]">egg</span>
+</div>
+<div>
+<h5 class="text-xs font-bold text-[#14231b]">Telur Ayam Negeri</h5>
+<p class="text-[11px] text-gray-400">Tersedia: 4.8 kg • Kondisi Segar</p>
+</div>
+</div>
+<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Aman</span>
+</div>
+<div class="glass-card rounded-2xl p-3 flex items-center justify-between shadow-xs">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 text-xl font-bold">
+<span class="material-symbols-outlined text-[24px]">grass</span>
+</div>
+<div>
+<h5 class="text-xs font-bold text-[#14231b]">Bayam &amp; Kangkung</h5>
+<p class="text-[11px] text-gray-400">Tersedia: 12 ikat • Masuk Menu Sore</p>
+</div>
+</div>
+<span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">Pakai Hari Ini</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Glass Tab Bar with Central Active Pill (Identical to Ref Image 17) -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 pb-safe pointer-events-none" data-active-classes="text-emerald-700 font-bold">
+<div class="px-5 mb-4 pointer-events-auto max-w-md mx-auto">
+<div class="h-16 px-2 rounded-full bg-white/85 backdrop-blur-xl shadow-[0_12px_36px_-6px_rgba(0,80,50,0.14)] border border-white flex items-center justify-between">
+<!-- Tab 1: Home (Active with Green Circle ala Ref Image 17) -->
+<a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full text-emerald-700" data-path="beranda" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold mt-0.5">Beranda</span>
+</a>
+<!-- Tab 2: Stok / Categories -->
+<a class="flex flex-col items-center justify-center flex-1 h-full text-gray-400 hover:text-[#11231a] transition-colors" data-path="stok-bahan" href="#">
+<span class="material-symbols-outlined text-[22px]">grid_view</span>
+<span class="text-[10px] font-medium mt-0.5">Stok</span>
+</a>
+<!-- Central Floating Cart / Action (Special Emerald Circle from Ref 17) -->
+<div class="flex items-center justify-center -mt-1 px-1">
+<a class="relative w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-700/30 hover:bg-emerald-700 active:scale-95 transition-all" data-path="pasar-berlebih" href="#">
+<span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 rounded-full text-[9px] font-extrabold text-white flex items-center justify-center ring-2 ring-white">3</span>
+</a>
+</div>
+<!-- Tab 4: Belanja / Orders -->
+<a class="flex flex-col items-center justify-center flex-1 h-full text-gray-400 hover:text-[#11231a] transition-colors" data-path="rencana-belanja" href="#">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="text-[10px] font-medium mt-0.5">Pesanan</span>
+</a>
+<!-- Tab 5: Laporan / Profile -->
+<a class="flex flex-col items-center justify-center flex-1 h-full text-gray-400 hover:text-[#11231a] transition-colors" data-path="laporan-dan-profil" href="#">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="text-[10px] font-medium mt-0.5">Profil</span>
+</a>
+</div>
+</div>
+</nav>
+</body></html>

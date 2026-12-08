@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Manajemen Pesanan - WarungCermat</title>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#047857',
+              700: '#065F46',
+              dark: '#064E3B'
+            },
+            pastel: {
+              mint: '#E4F6ED',
+              cream: '#FFF5EC',
+              sand: '#FFF9F2'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft-card': '0 10px 30px -5px rgba(4, 120, 87, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+            'nav-float': '0 12px 35px -8px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06)',
+            'glow-emerald': '0 8px 20px -4px rgba(4, 120, 87, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Glassmorphism Styles -->
+<style data-purpose="glassmorphism-effects">
+    .glass-bg {
+      background: linear-gradient(165deg, #E6F7EF 0%, #F5FBF6 42%, #FFF4EB 100%);
+      min-height: 100vh;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+    }
+    .glass-inner-subtle {
+      background: rgba(248, 250, 252, 0.92);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<!-- END: Custom Glassmorphism Styles -->
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="glass-bg text-[#0F172A] antialiased selection:bg-emerald-100 flex justify-center items-start min-h-screen">
+<!-- Mobile Container Screen Frame -->
+<div class="w-full max-w-[420px] min-h-screen relative flex flex-col pb-28">
+<!-- BEGIN: iOS StatusBar -->
+<header class="sticky top-0 z-40 pt-2 px-6 pb-2 flex justify-between items-center text-[#0F172A] bg-transparent" data-purpose="ios-statusbar">
+<span class="text-sm font-semibold tracking-tight">9:41</span>
+<div aria-label="Status Sinyal dan Baterai" class="flex items-center space-x-1.5">
+<!-- Cellular Signal Icon -->
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9zm0 2c3.87 0 7 3.13 7 7 0 1.5-.47 2.89-1.27 4.04L12 19.53l-5.73-3.49C5.47 14.89 5 13.5 5 12c0-3.87 3.13-7 7-7z" opacity="0.2"></path>
+<path d="M2 17h3v4H2v-4zm5-4h3v8H7v-8zm5-4h3v12h-3V9zm5-4h3v16h-3V5z"></path>
+</svg>
+<!-- Wifi Icon -->
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.5c3.74 0 7.15 1.45 9.7 3.84L12 19.12 2.3 11.34C4.85 8.95 8.26 7.5 12 7.5z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="w-5 h-2.5 border border-[#0F172A] rounded-sm p-0.5 flex items-center">
+<div class="bg-[#0F172A] h-full w-full rounded-2xs"></div>
+</div>
+</div>
+</header>
+<!-- END: iOS StatusBar -->
+<!-- BEGIN: TopBar -->
+<section class="px-5 pt-2 pb-3 flex items-center justify-between" data-purpose="top-navigation-bar">
+<div>
+<div class="flex items-center gap-1.5 text-xs font-semibold text-[#064E3B] tracking-wide uppercase">
+<span class="w-2 h-2 rounded-full bg-[#047857] animate-pulse"></span>
+          Warung Bu Sri • Zero Waste
+        </div>
+<h1 class="text-xl font-bold text-[#0F172A] tracking-tight mt-0.5">Pesanan Masuk &amp; Keluar</h1>
+</div>
+<!-- Action Button / Notification -->
+<button aria-label="Notifikasi Pesanan" class="relative w-11 h-11 rounded-2xl glass-card shadow-sm flex items-center justify-center text-[#0F172A] active:scale-95 transition-transform">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-[#EF4444] border-2 border-white rounded-full"></span>
+</button>
+</section>
+<!-- END: TopBar -->
+<!-- BEGIN: SegmentedControl -->
+<section class="px-5 my-2" data-purpose="segmented-tabs">
+<div class="glass-panel p-1 rounded-2xl flex items-center shadow-inner">
+<!-- Active Tab: Permintaan Masuk -->
+<button class="flex-1 py-2.5 px-3 rounded-xl bg-white shadow-sm text-center text-xs font-semibold text-[#064E3B] transition-all duration-200">
+          Permintaan Masuk <span class="ml-1 px-1.5 py-0.5 text-[10px] bg-emerald-100 text-[#064E3B] rounded-full font-bold">3</span>
+</button>
+<!-- Inactive Tab: Pesanan Saya -->
+<button class="flex-1 py-2.5 px-3 rounded-xl text-center text-xs font-medium text-slate-600 hover:text-[#0F172A] transition-all duration-200">
+          Pesanan Saya <span class="text-[10px] text-slate-500">(Belanja)</span>
+</button>
+</div>
+</section>
+<!-- END: SegmentedControl -->
+<!-- BEGIN: ImpactSummaryCard -->
+<section class="px-5 my-3" data-purpose="impact-banner">
+<div class="glass-card p-4 rounded-3xl shadow-soft-card relative overflow-hidden border-emerald-200/80">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#065F46] to-[#047857] text-white flex items-center justify-center shadow-glow-emerald shrink-0">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold uppercase tracking-wider text-[#064E3B]">Dampak Minggu Ini</span>
+<span class="inline-block px-1.5 py-0.2 bg-[#047857] text-white text-[9px] font-bold rounded-md">Aktif</span>
+</div>
+<p class="text-base font-extrabold text-[#0F172A] mt-0.5 leading-tight">60.5 kg bahan terselamatkan</p>
+<p class="text-xs text-slate-700 mt-0.5">Tersalurkan ke 4 mitra peternak &amp; kompos</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ImpactSummaryCard -->
+<!-- BEGIN: FilterPills -->
+<section class="py-2" data-purpose="filter-horizontal-scroll">
+<div class="flex items-center gap-2 overflow-x-auto hide-scrollbar px-5">
+<!-- Active Filter -->
+<button class="px-4 py-2 rounded-full bg-[#047857] text-white text-xs font-semibold whitespace-nowrap shadow-glow-emerald flex items-center gap-1.5">
+<span>Semua</span>
+<span class="px-1.5 py-0.5 bg-[#065F46] rounded-full text-[10px]">4</span>
+</button>
+<!-- Menunggu Filter -->
+<button class="px-4 py-2 rounded-full glass-card text-[#78350F] text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 hover:bg-white">
+<span>Menunggu</span>
+<span class="px-1.5 py-0.5 bg-[#F59E0B]/20 text-[#78350F] rounded-full text-[10px] font-bold">2</span>
+</button>
+<!-- Disetujui Filter -->
+<button class="px-4 py-2 rounded-full glass-card text-[#0F172A] text-xs font-medium whitespace-nowrap flex items-center gap-1.5 hover:bg-white">
+<span>Disetujui</span>
+<span class="px-1.5 py-0.5 bg-slate-200/80 text-[#0F172A] rounded-full text-[10px] font-bold">1</span>
+</button>
+<!-- Selesai Filter -->
+<button class="px-4 py-2 rounded-full glass-card text-[#0F172A] text-xs font-medium whitespace-nowrap flex items-center gap-1.5 hover:bg-white">
+<span>Selesai</span>
+<span class="px-1.5 py-0.5 bg-slate-200/80 text-[#0F172A] rounded-full text-[10px] font-bold">1</span>
+</button>
+</div>
+</section>
+<!-- END: FilterPills -->
+<!-- BEGIN: OrdersList -->
+<main class="px-5 mt-2 space-y-4" data-purpose="order-card-list"><div class="flex flex-col w-full pb-8">
+<!-- Top App Bar Navigation -->
+<header class="flex items-center justify-between pb-3" data-purpose="pickup-verification-header">
+<div class="flex items-center gap-3">
+<button aria-label="Kembali ke Manajemen Pesanan" class="w-10 h-10 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center text-on-surface active:scale-95 transition-transform" onclick="window.history.back()">
+<span class="material-symbols-outlined text-headline-sm">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface leading-snug">Verifikasi Serah Terima</h1>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1.5 mt-0.5">
+<span>#ORD-0920</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Ampas Tahu Segar</span>
+</p>
+</div>
+</div>
+<button aria-label="Pusat Bantuan &amp; FAQ" class="w-10 h-10 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-headline-sm">help_outline</span>
+</button>
+</header>
+<!-- Live Status & Arrival ETA Card -->
+<section class="mt-2 mb-3">
+<div class="p-3.5 rounded-2xl bg-surface-container-low shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="relative flex h-3 w-3 shrink-0">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+<div class="truncate">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider block">Siap Scan QR</span>
+<p class="font-headline-sm text-headline-sm text-on-surface truncate">Tiba dlm ~12 Menit</p>
+</div>
+</div>
+<div class="px-3 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm flex items-center gap-1 shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span>16:45 WIB</span>
+</div>
+</div>
+</section>
+<!-- Primary QR Code Hero Card -->
+<section class="my-2" data-purpose="qr-verification-module">
+<div class="p-5 rounded-3xl bg-surface-container-lowest shadow-md flex flex-col items-center text-center relative overflow-hidden">
+<!-- Decorative Organic Radial Glow -->
+<div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-surface-container opacity-40 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-tertiary-fixed opacity-30 blur-2xl pointer-events-none"></div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm mb-3">
+<span class="material-symbols-outlined text-body-sm text-primary" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+<span>Tunjukkan QR ke Mitra Penjemput</span>
+</div>
+<!-- High-Contrast Ultra-Sharp QR Box -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-lg relative my-1">
+<!-- Visual Finder Framing Accents -->
+<div class="w-48 h-48 bg-white p-2.5 rounded-xl flex items-center justify-center relative">
+<!-- Crisp SVG QR Graphic with Embedded Organic Brand Leaf Core -->
+<svg class="w-full h-full text-on-surface" fill="currentColor" viewbox="0 0 120 120">
+<!-- Top-Left Finder Pattern -->
+<rect fill="currentColor" height="30" rx="4" width="30" x="6" y="6"></rect>
+<rect fill="#FFFFFF" height="18" rx="2" width="18" x="12" y="12"></rect>
+<rect fill="currentColor" height="10" rx="1.5" width="10" x="16" y="16"></rect>
+<!-- Top-Right Finder Pattern -->
+<rect fill="currentColor" height="30" rx="4" width="30" x="84" y="6"></rect>
+<rect fill="#FFFFFF" height="18" rx="2" width="18" x="90" y="12"></rect>
+<rect fill="currentColor" height="10" rx="1.5" width="10" x="94" y="16"></rect>
+<!-- Bottom-Left Finder Pattern -->
+<rect fill="currentColor" height="30" rx="4" width="30" x="6" y="84"></rect>
+<rect fill="#FFFFFF" height="18" rx="2" width="18" x="12" y="90"></rect>
+<rect fill="currentColor" height="10" rx="1.5" width="10" x="16" y="94"></rect>
+<!-- Timing & Alignment Tracks -->
+<rect height="6" rx="1" width="6" x="42" y="16"></rect>
+<rect height="6" rx="1" width="6" x="54" y="16"></rect>
+<rect height="6" rx="1" width="6" x="66" y="16"></rect>
+<rect height="6" rx="1" width="6" x="16" y="42"></rect>
+<rect height="6" rx="1" width="6" x="16" y="54"></rect>
+<rect height="6" rx="1" width="6" x="16" y="66"></rect>
+<!-- High-Density Organic Grid Matrix -->
+<rect height="12" rx="1" width="6" x="42" y="30"></rect>
+<rect height="6" rx="1" width="12" x="54" y="24"></rect>
+<rect height="18" rx="1" width="6" x="72" y="30"></rect>
+<rect height="12" rx="1" width="6" x="30" y="42"></rect>
+<rect height="6" rx="1" width="12" x="30" y="60"></rect>
+<rect height="6" rx="1" width="6" x="48" y="42"></rect>
+<rect height="6" rx="1" width="12" x="66" y="54"></rect>
+<rect height="18" rx="1" width="6" x="84" y="42"></rect>
+<rect height="6" rx="1" width="18" x="96" y="48"></rect>
+<rect height="12" rx="1" width="12" x="102" y="60"></rect>
+<rect height="12" rx="1" width="6" x="42" y="66"></rect>
+<rect height="6" rx="1" width="6" x="54" y="66"></rect>
+<rect height="6" rx="1" width="12" x="42" y="84"></rect>
+<rect height="12" rx="1" width="6" x="60" y="78"></rect>
+<rect height="6" rx="1" width="18" x="72" y="84"></rect>
+<rect height="6" rx="1" width="12" x="96" y="78"></rect>
+<rect height="18" rx="1" width="6" x="84" y="96"></rect>
+<rect height="6" rx="1" width="18" x="96" y="96"></rect>
+<rect height="12" rx="1" width="12" x="42" y="102"></rect>
+<rect height="18" rx="1" width="6" x="60" y="96"></rect>
+<rect height="12" rx="1" width="6" x="72" y="102"></rect>
+<!-- Center Zero-Waste Logo Medallion -->
+<circle cx="60" cy="60" fill="#FFFFFF" r="14"></circle>
+<circle cx="60" cy="60" fill="#006948" r="11"></circle>
+<path d="M57 65C57 60 62 55 64 54C64 56 63 60 61 63C62.5 63 64 61.5 64.5 60.5C64.5 63 61.5 65.5 57 65Z" fill="#FFFFFF"></path>
+</svg>
+</div>
+</div>
+<!-- Human-Readable Token & Tap-to-Copy Action -->
+<div class="mt-3.5 flex items-center justify-center gap-2">
+<code class="font-headline-sm text-headline-sm tracking-wider text-on-surface bg-surface-container px-3 py-1.5 rounded-xl font-mono" id="order-qr-code">WC-0920-AMPAS-88X</code>
+<button aria-label="Salin Kode Verifikasi" class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary active:scale-90 transition-transform" id="copy-code-btn" type="button">
+<span class="material-symbols-outlined text-headline-sm" id="copy-icon">content_copy</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-outline mt-2 max-w-xs leading-relaxed">
+        Mitra memindai QR ini saat bahan selesai ditimbang bersama di lokasi warung.
+      </p>
+</div>
+</section>
+<!-- Partner & Courier Driver Profile -->
+<section class="my-2" data-purpose="partner-courier-card">
+<div class="p-4 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative w-12 h-12 rounded-2xl overflow-hidden shadow-sm shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of an Indonesian eco-farmer and collection driver Mas Dani, smiling warmly wearing an organic green uniform polo, clean sunny morning background, high fidelity photorealistic portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpPbWvQ2FfjRos0reMhyPVMj6p1IFiZ8I6-0hCkyRU-X3iAexavjaS2_W4QB06Eg3BMOTfuz5JDnoOqvo50oLtNshZRyV8UEktMicS5GJBtjcq2nZxPfC4g7NxmlvvZGhmFT7F1EGid8QBCZFC7NDNHSFVqsvYusrm8ITrNykyJDOfiIf6_HU1_7CHXQOisuK5hMhkqRb4XfKjlFUpgCYVaBI4TsHUo48UCV33kRCf"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</span>
+</div>
+<div class="truncate">
+<div class="flex items-center gap-1.5">
+<p class="font-headline-sm text-headline-sm text-on-surface truncate">Mas Dani</p>
+<span class="px-1.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-[10px] shrink-0 font-bold">Driver Mitra</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">Maggot Farm Berkah • Truk Pick-up (B 9421 KDA)</p>
+</div>
+</div>
+</div>
+<!-- Quick Communication Buttons -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button class="py-2.5 px-3 rounded-2xl bg-surface-container-low text-primary font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span>WhatsApp</span>
+</button>
+<button class="py-2.5 px-3 rounded-2xl bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-headline-sm">near_me</span>
+<span>Lihat Rute</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Surplus Material Batch Summary & Environmental Footprint -->
+<section class="my-2" data-purpose="material-summary-card">
+<div class="p-4 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="w-14 h-14 rounded-2xl overflow-hidden shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Fresh clean compressed organic soy pulp ampas tahu packaged neatly in breathable fiber sacks on clean culinary prep area, high contrast morning sunlight, wholesome organic aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDnorDnYKdDVvj4zZyNurul6VCAl_q8BNPQ6AB0L36wkpCLj68gCyhodgeCR5kGh5s8CBFYBNogtCnDtg-OzT2GtusHs69xxdv_40Oxs7gdQ-XtaricBFfODHvLaR7UuCJZLLCPrtG2AwFubFG4hn13jGQ5-h-tad_9PhAIfLt8D3oRtrATYVj4TUSbMt-fLRC6gQIFnsZEz2s6cWygcfPQ96Mdkn6fnGAAhYZurdh"/>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ampas Tahu Segar Padat</h2>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">25 kg • 2 Karung Bersih Higienis</p>
+<div class="flex items-center gap-2 mt-1.5 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Pakan Maggot BSF</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">Tukar Poin Hijau</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pickup Point Details -->
+<div class="p-3 rounded-2xl bg-surface-container-low flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-headline-sm mt-0.5">storefront</span>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface">Titik Ambil: Dapur Belakang</p>
+<p class="font-body-sm text-body-sm text-outline truncate">Warung Bu Sri Barokah, Jl. Mawar No. 14</p>
+</div>
+</div>
+<!-- Tangible Planet Impact Badge -->
+<div class="p-3 rounded-2xl bg-primary text-on-primary flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-full bg-on-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">eco</span>
+</span>
+<div>
+<p class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wide">Dampak Tercipta</p>
+<p class="font-headline-sm text-headline-sm leading-tight">+25 kg Pangan Tercegah</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-surface-container block opacity-90">-62.5 kg</span>
+<span class="font-label-sm text-[10px] text-surface-container/80 block">CO2e Metana</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Physical Handover Inspection Checklist -->
+<section class="my-2" data-purpose="handover-checklist">
+<div class="p-4 rounded-3xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Checklist Serah Terima</h3>
+<span class="font-label-sm text-label-sm text-outline">2 dari 3 Selesai</span>
+</div>
+<div class="space-y-2">
+<!-- Checklist Item 1 -->
+<label class="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-low cursor-pointer">
+<input checked="" class="w-5 h-5 rounded-md text-primary focus:ring-0 focus:outline-none" type="checkbox"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Timbang Ulang Bersama Mitra</p>
+<p class="font-body-sm text-body-sm text-outline">Sesuai timbangan dapur: 25.0 kg</p>
+</div>
+</label>
+<!-- Checklist Item 2 -->
+<label class="flex items-center gap-3 p-3 rounded-2xl bg-surface-container-low cursor-pointer">
+<input checked="" class="w-5 h-5 rounded-md text-primary focus:ring-0 focus:outline-none" type="checkbox"/>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Wadah &amp; Karung Bersih</p>
+<p class="font-body-sm text-body-sm text-outline">Bebas cemaran plastik atau residu anorganik</p>
+</div>
+</label>
+<!-- Checklist Item 3 (Interactive Photo Attachment) -->
+<div class="flex items-center justify-between p-3 rounded-2xl bg-surface-container-low" id="photo-upload-row">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-8 h-8 rounded-xl bg-surface-container flex items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-headline-sm">photo_camera</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Foto Bukti Penyerahan</p>
+<p class="font-body-sm text-body-sm text-outline truncate" id="photo-status-text">Opsional • Dokumentasi mandiri</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm shrink-0 active:scale-95 transition-transform" id="snap-photo-btn" type="button">
+            Ambil Foto
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Bottom Confirmation Bar -->
+<section class="mt-4 pt-2 flex flex-col gap-2.5" data-purpose="primary-action-footer">
+<button class="w-full py-4 px-6 rounded-full bg-primary text-on-primary font-headline-sm text-headline-sm shadow-md flex items-center justify-center gap-2.5 active:scale-98 transition-all hover:bg-primary-container" id="btn-confirm-handover" type="button">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span>Konfirmasi Serah Terima Selesai</span>
+</button>
+<button class="py-2 text-center font-label-md text-label-md text-outline hover:text-error transition-colors flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-body-sm">report_problem</span>
+<span>Laporkan Kendala Penjemputan</span>
+</button>
+</section>
+</div>
+<script>
+  (function () {
+    // Copy QR Code verification token
+    const copyBtn = document.getElementById('copy-code-btn');
+    const qrCodeElem = document.getElementById('order-qr-code');
+    const copyIcon = document.getElementById('copy-icon');
+
+    if (copyBtn && qrCodeElem) {
+      copyBtn.addEventListener('click', function () {
+        const textToCopy = qrCodeElem.textContent.trim();
+        navigator.clipboard.writeText(textToCopy).then(function () {
+          if (copyIcon) copyIcon.textContent = 'check';
+          copyBtn.classList.add('bg-primary', 'text-on-primary');
+          copyBtn.classList.remove('bg-surface-container', 'text-primary');
+
+          setTimeout(function () {
+            if (copyIcon) copyIcon.textContent = 'content_copy';
+            copyBtn.classList.remove('bg-primary', 'text-on-primary');
+            copyBtn.classList.add('bg-surface-container', 'text-primary');
+          }, 2000);
+        }).catch(function () {
+          alert('Kode tersalin: ' + textToCopy);
+        });
+      });
+    }
+
+    // Photo Capture Micro-feedback
+    const snapBtn = document.getElementById('snap-photo-btn');
+    const photoText = document.getElementById('photo-status-text');
+    if (snapBtn && photoText) {
+      snapBtn.addEventListener('click', function () {
+        snapBtn.textContent = 'Tersimpan ✓';
+        snapBtn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+        photoText.textContent = '1 Foto terlampir (serah_terima_0920.jpg)';
+      });
+    }
+
+    // Primary Completion Toast/Feedback
+    const confirmBtn = document.getElementById('btn-confirm-handover');
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', function () {
+        confirmBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-headline-md">progress_activity</span><span>Memverifikasi...</span>';
+        setTimeout(function () {
+          confirmBtn.classList.remove('bg-primary');
+          confirmBtn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+          confirmBtn.innerHTML = '<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: \'FILL\' 1;">check_circle</span><span>Serah Terima Berhasil Diverifikasi!</span>';
+        }, 1000);
+      });
+    }
+  })();
+</script></main>
+<!-- END: OrdersList -->
+<!-- BEGIN: FloatingGlassNavbar -->
+<nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[390px] glass-panel px-4 py-2.5 rounded-3xl shadow-nav-float z-50 flex items-center justify-between" data-purpose="bottom-tab-navigation">
+<!-- Tab 1: Beranda -->
+<a aria-label="Beranda" class="flex flex-col items-center gap-1 text-slate-500 hover:text-[#047857] transition-colors w-12" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="text-[10px] font-medium">Beranda</span>
+</a>
+<!-- Tab 2: Stok / Inventori -->
+<a aria-label="Stok" class="flex flex-col items-center gap-1 text-slate-500 hover:text-[#047857] transition-colors w-12" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="text-[10px] font-medium">Stok</span>
+</a>
+<!-- Center Action: Belanja / Surplus Cart -->
+<div class="relative -top-5">
+<button aria-label="Belanja &amp; Keranjang" class="w-13 h-13 p-3.5 rounded-full bg-[#047857] text-white shadow-glow-emerald flex items-center justify-center active:scale-95 transition-transform hover:bg-[#065F46] border-4 border-white/90">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="absolute -top-1 -right-1 bg-[#F59E0B] text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white">3</span>
+</button>
+</div>
+<!-- Tab 4: Pesanan (ACTIVE) -->
+<a aria-label="Pesanan Aktif" class="flex flex-col items-center gap-1 text-[#047857] w-12" href="#">
+<div class="relative">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-[#047857]"></span>
+</div>
+<span class="text-[10px] font-bold">Pesanan</span>
+</a>
+<!-- Tab 5: Profil -->
+<a aria-label="Profil" class="flex flex-col items-center gap-1 text-slate-500 hover:text-[#047857] transition-colors w-12" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+<span class="text-[10px] font-medium">Profil</span>
+</a>
+</nav>
+<!-- END: FloatingGlassNavbar -->
+</div>
+</body></html>
